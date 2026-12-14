@@ -37,14 +37,6 @@ export default function Home() {
     isComplete: false
   });
 
-  const [timeLeftGoal, setTimeLeftGoal] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isComplete: false
-  });
-
   const [timeLeftFirstMeet, setTimeLeftFirstMeet] = useState({
     days: 0,
     hours: 0,
@@ -87,8 +79,6 @@ export default function Home() {
 💖 First Meet Anniversary (May 31): ${Math.floor(timeLeftFirstMeet.days / 30)}m ${timeLeftFirstMeet.days % 30}d ${timeLeftFirstMeet.hours}h remaining
 
 💬 First Chat Anniversary (July 13): ${Math.floor(timeLeftFirstChat.days / 30)}m ${timeLeftFirstChat.days % 30}d ${timeLeftFirstChat.hours}h remaining
-
-👑 Sacred Goal (Mar 20, 2027): ${Math.floor(timeLeftGoal.days / 30)}m ${timeLeftGoal.days % 30}d ${timeLeftGoal.hours}h remaining
 
 ---
 Created with ❤️ for Juan & Walewska`;
@@ -406,17 +396,6 @@ Created with ❤️ for Juan & Walewska`;
   }, []);
 
   useEffect(() => {
-    const updateGetGoal = () => {
-      setTimeLeftGoal(calculateTimeLeft('2027-03-20T00:00:00'));
-    };
-
-    updateGetGoal();
-    const timer = setInterval(updateGetGoal, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
     const updateFirstMeet = () => {
       const now = new Date();
       const year = now.getFullYear();
@@ -707,49 +686,6 @@ Created with ❤️ for Juan & Walewska`;
                   label="Seconds"
                   animationType="seconds"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-pink-200 to-red-300 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Separator - Sacred Goal */}
-          <div className="flex items-center justify-center my-6 sm:my-8 md:my-10 animate-fade-in-up" style={{animationDelay: '1.1s'}}>
-            <div className="grow h-px bg-gradient-to-r from-transparent via-purple-400/70 to-transparent"></div>
-            <div className="mx-4 text-2xl sm:text-3xl md:text-4xl animate-pulse-gentle drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">👑</div>
-            <div className="grow h-px bg-gradient-to-r from-transparent via-purple-400/70 to-transparent"></div>
-          </div>
-
-          {/* Secret goal - Apple Style */}
-          <div className="text-center mb-4 sm:mb-6 animate-fade-in-up" style={{animationDelay: '1.2s'}}>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6 px-2 tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              Countdown to Complete our sacred goal
-            </h2>
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
-              <div className="group relative bg-gradient-to-br from-purple-500/30 to-pink-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-purple-400/30 hover:border-purple-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-pink-500/0 group-hover:from-purple-500/20 group-hover:to-pink-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
-                <Counter
-                  value={Math.floor(timeLeftGoal.days / 30)}
-                  label="Months"
-                  animationType="days"
-                  className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-purple-200 to-pink-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-              <div className="group relative bg-gradient-to-br from-pink-500/30 to-purple-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-pink-400/30 hover:border-pink-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/30">
-                <div className="absolute inset-0 bg-gradient-to-br from-pink-500/0 to-purple-500/0 group-hover:from-pink-500/20 group-hover:to-purple-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
-                <Counter
-                  value={timeLeftGoal.days % 30}
-                  label="Days"
-                  animationType="days"
-                  className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-pink-200 to-purple-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-              <div className="group relative bg-gradient-to-br from-purple-600/30 to-pink-600/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-purple-400/30 hover:border-purple-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-600/30">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/20 group-hover:to-pink-600/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
-                <Counter
-                  value={timeLeftGoal.hours}
-                  label="Hours"
-                  animationType="hours"
-                  className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-purple-200 to-pink-300 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
                 />
               </div>
             </div>
