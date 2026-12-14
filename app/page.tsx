@@ -76,9 +76,9 @@ export default function Home() {
 
 💕 ${datingAnniversary.monthsTogether} Months Together (${targetDate}): ${timeLeftDatingAnniversary.days}d ${timeLeftDatingAnniversary.hours}h ${timeLeftDatingAnniversary.minutes}m ${timeLeftDatingAnniversary.seconds}s remaining
 
-💖 First Meet Anniversary (May 31): ${Math.floor(timeLeftFirstMeet.days / 30)}m ${timeLeftFirstMeet.days % 30}d ${timeLeftFirstMeet.hours}h remaining
+💖 Meet Anniversary (May 31): ${Math.floor(timeLeftFirstMeet.days / 30)}m ${timeLeftFirstMeet.days % 30}d ${timeLeftFirstMeet.hours}h remaining
 
-💬 First Chat Anniversary (July 13): ${Math.floor(timeLeftFirstChat.days / 30)}m ${timeLeftFirstChat.days % 30}d ${timeLeftFirstChat.hours}h remaining
+💬 Chat Anniversary (July 13): ${Math.floor(timeLeftFirstChat.days / 30)}m ${timeLeftFirstChat.days % 30}d ${timeLeftFirstChat.hours}h remaining
 
 ---
 Created with ❤️ for Juan & Walewska`;
@@ -691,17 +691,17 @@ Created with ❤️ for Juan & Walewska`;
             </div>
           </div>
 
-          {/* Separator - First Meet Anniversary */}
+          {/* Separator - Meet Anniversary */}
           <div className="flex items-center justify-center my-6 sm:my-8 md:my-10 animate-fade-in-up" style={{animationDelay: '1.35s'}}>
             <div className="grow h-px bg-gradient-to-r from-transparent via-pink-400/70 to-transparent"></div>
             <div className="mx-4 text-2xl sm:text-3xl md:text-4xl animate-pulse-gentle drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">💖✨</div>
             <div className="grow h-px bg-gradient-to-r from-transparent via-pink-400/70 to-transparent"></div>
           </div>
 
-          {/* First Meet Anniversary - Apple Style */}
+          {/* Meet Anniversary - Apple Style */}
           <div className="text-center mb-4 sm:mb-6 animate-fade-in-up" style={{animationDelay: '1.4s'}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6 px-2 tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              First Meet Anniversary
+              Meet Anniversary
             </h2>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
               <div className="group relative bg-gradient-to-br from-pink-500/30 to-red-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-pink-400/30 hover:border-pink-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/30">
@@ -734,17 +734,17 @@ Created with ❤️ for Juan & Walewska`;
             </div>
           </div>
 
-          {/* Separator - First Chat Anniversary */}
+          {/* Separator - Chat Anniversary */}
           <div className="flex items-center justify-center my-6 sm:my-8 md:my-10 animate-fade-in-up" style={{animationDelay: '1.55s'}}>
             <div className="grow h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
             <div className="mx-4 text-2xl sm:text-3xl md:text-4xl animate-pulse-gentle drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">💬💖</div>
             <div className="grow h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
           </div>
 
-          {/* First Chat Anniversary - Apple Style */}
+          {/* Chat Anniversary - Apple Style */}
           <div className="text-center mb-4 sm:mb-6 animate-fade-in-up" style={{animationDelay: '1.6s'}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6 px-2 tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              First Chat Anniversary
+              Chat Anniversary
             </h2>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
               <div className="group relative bg-gradient-to-br from-cyan-500/30 to-blue-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-cyan-400/30 hover:border-cyan-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/30">
