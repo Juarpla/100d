@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 import Counter from "./components/Counter";
+import { getNextAnnualAnniversary } from "./utils/annualAnniversary";
 import { getNextDatingAnniversary } from "./utils/datingAnniversary";
 
 const images = [
@@ -27,6 +28,8 @@ const images = [
   "/love/memory-2026-09-21-2.jpg"
 ];
 
+const ANNIVERSARY_START_YEAR = 2025;
+
 export default function Home() {
   const [datingAnniversary, setDatingAnniversary] = useState(() => getNextDatingAnniversary());
   const [timeLeftDatingAnniversary, setTimeLeftDatingAnniversary] = useState({
@@ -37,20 +40,16 @@ export default function Home() {
     isComplete: false
   });
 
-  const [timeLeftFirstMeet, setTimeLeftFirstMeet] = useState({
+  const [meetAnniversary, setMeetAnniversary] = useState({
+    title: "Meet Anniversary",
     days: 0,
     hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isComplete: false
   });
 
-  const [timeLeftFirstChat, setTimeLeftFirstChat] = useState({
+  const [chatAnniversary, setChatAnniversary] = useState({
+    title: "Chat Anniversary",
     days: 0,
     hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isComplete: false
   });
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -76,9 +75,9 @@ export default function Home() {
 
 💕 ${datingAnniversary.monthsTogether} Months Together (${targetDate}): ${timeLeftDatingAnniversary.days}d ${timeLeftDatingAnniversary.hours}h ${timeLeftDatingAnniversary.minutes}m ${timeLeftDatingAnniversary.seconds}s remaining
 
-💖 Meet Anniversary (May 31): ${Math.floor(timeLeftFirstMeet.days / 30)}m ${timeLeftFirstMeet.days % 30}d ${timeLeftFirstMeet.hours}h remaining
+💖 ${meetAnniversary.title} (May 31): ${Math.floor(meetAnniversary.days / 30)}m ${meetAnniversary.days % 30}d ${meetAnniversary.hours}h remaining
 
-💬 Chat Anniversary (July 13): ${Math.floor(timeLeftFirstChat.days / 30)}m ${timeLeftFirstChat.days % 30}d ${timeLeftFirstChat.hours}h remaining
+💬 ${chatAnniversary.title} (July 13): ${Math.floor(chatAnniversary.days / 30)}m ${chatAnniversary.days % 30}d ${chatAnniversary.hours}h remaining
 
 ---
 Created with ❤️ for Juan & Walewska`;
@@ -350,10 +349,8 @@ Created with ❤️ for Juan & Walewska`;
     }
   };
 
-  const calculateTimeLeft = (targetDate: Date | string) => {
-    const target = targetDate instanceof Date ? targetDate.getTime() : new Date(targetDate).getTime();
-    const now = new Date().getTime();
-    const difference = target - now;
+  const calculateTimeLeft = (targetDate: Date, now = new Date()) => {
+    const difference = targetDate.getTime() - now.getTime();
 
     if (difference <= 0) {
       return {
@@ -396,35 +393,23 @@ Created with ❤️ for Juan & Walewska`;
   }, []);
 
   useEffect(() => {
-    const updateFirstMeet = () => {
+    const updateAnnualAnniversaries = () => {
       const now = new Date();
-      const year = now.getFullYear();
-      let targetDate = new Date(`${year}-05-31T00:00:00`);
-      if (now > targetDate) {
-        targetDate = new Date(`${year + 1}-05-31T00:00:00`);
-      }
-      setTimeLeftFirstMeet(calculateTimeLeft(targetDate.toISOString()));
+      const nextMeet = getNextAnnualAnniversary(ANNIVERSARY_START_YEAR, 5, 31, now);
+      const nextChat = getNextAnnualAnniversary(ANNIVERSARY_START_YEAR, 7, 13, now);
+
+      setMeetAnniversary({
+        title: `${nextMeet.ordinal} Meet Anniversary`,
+        ...calculateTimeLeft(nextMeet.targetDate, now),
+      });
+      setChatAnniversary({
+        title: `${nextChat.ordinal} Chat Anniversary`,
+        ...calculateTimeLeft(nextChat.targetDate, now),
+      });
     };
 
-    updateFirstMeet();
-    const timer = setInterval(updateFirstMeet, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const updateFirstChat = () => {
-      const now = new Date();
-      const year = now.getFullYear();
-      let targetDate = new Date(`${year}-07-13T00:00:00`);
-      if (now > targetDate) {
-        targetDate = new Date(`${year + 1}-07-13T00:00:00`);
-      }
-      setTimeLeftFirstChat(calculateTimeLeft(targetDate.toISOString()));
-    };
-
-    updateFirstChat();
-    const timer = setInterval(updateFirstChat, 1000);
+    updateAnnualAnniversaries();
+    const timer = setInterval(updateAnnualAnniversaries, 1000);
 
     return () => clearInterval(timer);
   }, []);
@@ -701,13 +686,13 @@ Created with ❤️ for Juan & Walewska`;
           {/* Meet Anniversary - Apple Style */}
           <div className="text-center mb-4 sm:mb-6 animate-fade-in-up" style={{animationDelay: '1.4s'}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6 px-2 tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              Meet Anniversary
+              {meetAnniversary.title}
             </h2>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
               <div className="group relative bg-gradient-to-br from-pink-500/30 to-red-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-pink-400/30 hover:border-pink-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-pink-500/0 to-red-500/0 group-hover:from-pink-500/20 group-hover:to-red-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={Math.floor(timeLeftFirstMeet.days / 30)}
+                  value={Math.floor(meetAnniversary.days / 30)}
                   label="Months"
                   animationType="days"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-pink-200 to-red-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
@@ -716,7 +701,7 @@ Created with ❤️ for Juan & Walewska`;
               <div className="group relative bg-gradient-to-br from-purple-500/30 to-pink-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-purple-400/30 hover:border-purple-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-pink-500/0 group-hover:from-purple-500/20 group-hover:to-pink-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={timeLeftFirstMeet.days % 30}
+                  value={meetAnniversary.days % 30}
                   label="Days"
                   animationType="days"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-purple-200 to-pink-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
@@ -725,7 +710,7 @@ Created with ❤️ for Juan & Walewska`;
               <div className="group relative bg-gradient-to-br from-red-500/30 to-purple-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-red-400/30 hover:border-red-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-red-500/0 to-purple-500/0 group-hover:from-red-500/20 group-hover:to-purple-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={timeLeftFirstMeet.hours}
+                  value={meetAnniversary.hours}
                   label="Hours"
                   animationType="hours"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-red-200 to-purple-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
@@ -744,13 +729,13 @@ Created with ❤️ for Juan & Walewska`;
           {/* Chat Anniversary - Apple Style */}
           <div className="text-center mb-4 sm:mb-6 animate-fade-in-up" style={{animationDelay: '1.6s'}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4 sm:mb-6 px-2 tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              Chat Anniversary
+              {chatAnniversary.title}
             </h2>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
               <div className="group relative bg-gradient-to-br from-cyan-500/30 to-blue-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-cyan-400/30 hover:border-cyan-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/20 group-hover:to-blue-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={Math.floor(timeLeftFirstChat.days / 30)}
+                  value={Math.floor(chatAnniversary.days / 30)}
                   label="Months"
                   animationType="days"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-cyan-200 to-blue-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
@@ -759,7 +744,7 @@ Created with ❤️ for Juan & Walewska`;
               <div className="group relative bg-gradient-to-br from-blue-500/30 to-pink-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-blue-400/30 hover:border-blue-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-pink-500/0 group-hover:from-blue-500/20 group-hover:to-pink-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={timeLeftFirstChat.days % 30}
+                  value={chatAnniversary.days % 30}
                   label="Days"
                   animationType="days"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-blue-200 to-pink-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
@@ -768,7 +753,7 @@ Created with ❤️ for Juan & Walewska`;
               <div className="group relative bg-gradient-to-br from-pink-500/30 to-cyan-500/30 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl border border-pink-400/30 hover:border-pink-400/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/30">
                 <div className="absolute inset-0 bg-gradient-to-br from-pink-500/0 to-cyan-500/0 group-hover:from-pink-500/20 group-hover:to-cyan-500/20 rounded-2xl sm:rounded-3xl transition-all duration-500"></div>
                 <Counter
-                  value={timeLeftFirstChat.hours}
+                  value={chatAnniversary.hours}
                   label="Hours"
                   animationType="hours"
                   className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-pink-200 to-cyan-200 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
